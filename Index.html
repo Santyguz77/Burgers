@@ -161,10 +161,14 @@
         </section>
 
         <!-- Admin Controls -->
-        <div id="adminControls" class="hidden mt-12 flex justify-center">
+        <div id="adminControls" class="hidden mt-12 flex flex-wrap justify-center gap-4">
             <button onclick="openBurgerModal()" class="bg-secondary text-on-secondary font-label-bold px-8 py-4 rounded-lg uppercase tracking-widest hover:bg-secondary/90 transition-all flex items-center gap-2">
                 <span class="material-symbols-outlined">add_circle</span>
                 Agregar Hamburguesa
+            </button>
+            <button onclick="openVotersModal()" class="bg-surface-container-high text-on-surface font-label-bold px-8 py-4 rounded-lg uppercase tracking-widest border border-white/10 hover:bg-zinc-800 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined">group</span>
+                Ver Usuarios / Votos
             </button>
         </div>
 
@@ -192,6 +196,71 @@
         </div>
     </div>
     
+    <!-- Voters Admin Modal -->
+    <div id="votersModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
+        <div class="modal-overlay absolute inset-0" onclick="closeVotersModal()"></div>
+        <div class="modal-content relative bg-surface-container-high border border-white/10 rounded-2xl p-8 max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface uppercase italic">Usuarios y Votos</h3>
+                    <p class="text-xs text-on-surface-variant uppercase tracking-wider">Control total de registros y sufragios</p>
+                </div>
+                <button onclick="closeVotersModal()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-all">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-separate border-spacing-y-2">
+                    <thead>
+                        <tr>
+                            <th class="py-2 px-4 font-label-bold text-on-surface-variant uppercase text-[10px]">Votante</th>
+                            <th class="py-2 px-4 font-label-bold text-on-surface-variant uppercase text-[10px]">Contacto</th>
+                            <th class="py-2 px-4 font-label-bold text-on-surface-variant uppercase text-[10px] text-center">Voto Actual</th>
+                            <th class="py-2 px-4 font-label-bold text-on-surface-variant uppercase text-[10px] text-right">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="votersTableBody">
+                        <!-- Voters will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Voter Modal -->
+    <div id="editVoterModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-6">
+        <div class="modal-overlay absolute inset-0" onclick="closeEditVoterModal()"></div>
+        <div class="modal-content relative bg-surface-container-highest border border-white/10 rounded-2xl p-8 max-w-md w-full">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-6 uppercase italic text-center">Editar Registro</h3>
+            <form id="editVoterForm" class="space-y-4">
+                <input type="hidden" id="editVoterId" />
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-primary uppercase ml-1">Nombre Completo</label>
+                    <input type="text" id="editVoterName" required class="w-full bg-surface-container-low border border-outline-variant rounded-lg h-12 px-4 text-on-surface focus:border-primary outline-none" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-primary uppercase ml-1">Teléfono</label>
+                    <input type="tel" id="editVoterPhone" required class="w-full bg-surface-container-low border border-outline-variant rounded-lg h-12 px-4 text-on-surface focus:border-primary outline-none" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-primary uppercase ml-1">Email</label>
+                    <input type="email" id="editVoterEmail" required class="w-full bg-surface-container-low border border-outline-variant rounded-lg h-12 px-4 text-on-surface focus:border-primary outline-none" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-primary uppercase ml-1">Hamburguesa Votada</label>
+                    <select id="editVoterBurger" class="w-full bg-surface-container-low border border-outline-variant rounded-lg h-12 px-4 text-on-surface focus:border-primary outline-none appearance-none">
+                        <option value="">(Sin Voto)</option>
+                        <!-- Burger options injected here -->
+                    </select>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button type="button" onclick="closeEditVoterModal()" class="flex-1 py-3 bg-zinc-800 text-on-surface font-label-bold rounded-lg uppercase text-xs tracking-wider">Cancelar</button>
+                    <button type="submit" class="flex-1 py-3 bg-primary text-on-primary font-label-bold rounded-lg uppercase text-xs tracking-wider">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Burger Admin Modal -->
     <div id="burgerModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
         <div class="modal-overlay absolute inset-0" onclick="closeBurgerModal()"></div>
@@ -270,24 +339,20 @@
         }
 
         let voterId = new URLSearchParams(window.location.search).get('voterId');
+
+        // Force login if no voterId in URL
+        if (!voterId) {
+            window.location.href = 'login.html';
+        }
+
         let isAdmin = false;
         let allBurgers = [];
-
-        async function checkAdmin() {
-            if (!voterId) return;
-            try {
-                const voters = await API.getAll('voters');
-                const voter = voters.find(v => v.id === voterId);
-                if (voter && voter.phone === '3174190562') {
-                    isAdmin = true;
-                    document.getElementById('adminControls').classList.remove('hidden');
-                }
-            } catch (e) {}
-        }
 
         async function loadBurgers() {
             try {
                 allBurgers = await API.getAll('menu_items');
+                const stats = await API.getStandings();
+                
                 if (allBurgers.length === 0 && isAdmin) {
                     // Seed initial data if empty and admin is viewing
                     allBurgers = [
@@ -297,8 +362,12 @@
                     ];
                     for(const b of allBurgers) await API.update('menu_items', b.id, b);
                 }
+
+                // Sort burgers by vote count
+                allBurgers.sort((a, b) => (stats[b.id] || 0) - (stats[a.id] || 0));
+
                 renderBurgers();
-                updateStandings();
+                updateStandings(stats);
             } catch (error) {
                 console.error('Error loading burgers:', error);
             }
@@ -340,9 +409,9 @@
             checkIfAlreadyVoted();
         }
 
-        async function updateStandings() {
+        async function updateStandings(providedStats = null) {
             try {
-                const stats = await API.getStandings();
+                const stats = providedStats || await API.getStandings();
                 const totalVotes = Object.values(stats).reduce((a, b) => a + b, 0);
                 const sortedBurgers = [...allBurgers].sort((a, b) => (stats[b.id] || 0) - (stats[a.id] || 0));
 
@@ -477,6 +546,166 @@
             openBurgerModal(id);
         }
 
+        async function openVotersModal() {
+            try {
+                const voters = await API.getAll('voters');
+                const votes = await API.getAll('votes');
+                const stats = await API.getStandings();
+                
+                const tableBody = document.getElementById('votersTableBody');
+                tableBody.innerHTML = voters.map(v => {
+                    const voterVote = votes.find(vote => vote.voterId === v.id);
+                    const votedBurger = voterVote ? allBurgers.find(b => b.id === voterVote.burgerId) : null;
+                    
+                    return `
+                        <tr class="bg-zinc-900/50 hover:bg-zinc-800/50 transition-all rounded-lg overflow-hidden">
+                            <td class="py-4 px-4 rounded-l-lg">
+                                <p class="text-on-surface font-label-bold text-sm">${v.name}</p>
+                                <p class="text-[10px] text-on-surface-variant italic font-body-sm">${new Date(v.date).toLocaleString()}</p>
+                            </td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center gap-2 text-[11px] text-on-surface">
+                                    <span class="material-symbols-outlined text-[14px] text-secondary">phone</span> ${v.phone}
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[14px]">mail</span> ${v.email}
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 text-center">
+                                ${votedBurger ? `
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary text-[10px] rounded-full font-label-bold uppercase border border-primary/20">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        ${votedBurger.name}
+                                    </span>
+                                ` : `
+                                    <span class="text-[10px] text-on-surface-variant uppercase opacity-50">Sin Sufragio</span>
+                                `}
+                            </td>
+                            <td class="py-4 px-4 text-right rounded-r-lg">
+                                <div class="flex items-center justify-end gap-3">
+                                    <button onclick="openEditVoterModal('${v.id}')" title="Editar Registro" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-800 text-on-surface hover:bg-secondary hover:text-on-secondary transition-all">
+                                        <span class="material-symbols-outlined text-[16px]">edit</span>
+                                    </button>
+                                    <button onclick="deleteVoter('${v.id}')" title="Eliminar Usuario" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-800 text-on-surface hover:bg-error/20 hover:text-error transition-all">
+                                        <span class="material-symbols-outlined text-[16px]">person_remove</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+                
+                document.getElementById('votersModal').classList.remove('hidden');
+            } catch (err) {
+                showModal('ERROR', 'No se pudieron cargar los usuarios', 'error', true);
+            }
+        }
+
+        function closeVotersModal() {
+            document.getElementById('votersModal').classList.add('hidden');
+        }
+
+        async function deleteVote(voteId) {
+            if (!confirm('¿Seguro que deseas ELIMINAR este voto? El usuario podrá votar de nuevo.')) return;
+            try {
+                await API.delete('votes', voteId);
+                await openVotersModal();
+                await loadBurgers();
+                showModal('VOTO ELIMINADO', 'El voto ha sido removido exitosamente', 'delete', true);
+            } catch (err) {
+                showModal('ERROR', err.message, 'error', true);
+            }
+        }
+
+        async function deleteVoter(voterId) {
+            if (!confirm('¿Seguro que deseas ELIMINAR este usuario? También se eliminará su voto si existe.')) return;
+            try {
+                // First delete their vote if they have one
+                const allVotes = await API.getAll('votes');
+                const userVote = allVotes.find(v => v.voterId === voterId);
+                if (userVote) {
+                    await API.delete('votes', userVote.id);
+                }
+                
+                await API.delete('voters', voterId);
+                await openVotersModal();
+                await loadBurgers();
+                showModal('USUARIO ELIMINADO', 'El registro ha sido eliminado completamente', 'person_remove', true);
+            } catch (err) {
+                showModal('ERROR', err.message, 'error', true);
+            }
+        }
+
+        async function openEditVoterModal(voterId) {
+            try {
+                const voters = await API.getAll('voters');
+                const voter = voters.find(v => v.id === voterId);
+                const allVotes = await API.getAll('votes');
+                const voterVote = allVotes.find(v => v.voterId === voterId);
+
+                document.getElementById('editVoterId').value = voter.id;
+                document.getElementById('editVoterName').value = voter.name;
+                document.getElementById('editVoterPhone').value = voter.phone;
+                document.getElementById('editVoterEmail').value = voter.email;
+
+                const burgerSelect = document.getElementById('editVoterBurger');
+                burgerSelect.innerHTML = '<option value="">(Sin Voto)</option>' + 
+                    allBurgers.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+                
+                burgerSelect.value = voterVote ? voterVote.burgerId : '';
+
+                document.getElementById('editVoterModal').classList.remove('hidden');
+            } catch (err) {
+                showModal('ERROR', 'Error al cargar datos del usuario', 'error', true);
+            }
+        }
+
+        function closeEditVoterModal() {
+            document.getElementById('editVoterModal').classList.add('hidden');
+        }
+
+        document.getElementById('editVoterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const voterId = document.getElementById('editVoterId').value;
+            const newBurgerId = document.getElementById('editVoterBurger').value;
+
+            try {
+                // Update voter profile
+                const voterData = {
+                    id: voterId,
+                    name: document.getElementById('editVoterName').value,
+                    phone: document.getElementById('editVoterPhone').value,
+                    email: document.getElementById('editVoterEmail').value,
+                    date: new Date().toISOString() // Keep current timestamp or fetch old one
+                };
+                await API.update('voters', voterId, voterData);
+
+                // Update vote
+                const allVotes = await API.getAll('votes');
+                const existingVote = allVotes.find(v => v.voterId === voterId);
+
+                if (existingVote) {
+                    if (newBurgerId) {
+                        // Update existing vote
+                        await API.update('votes', existingVote.id, { ...existingVote, burgerId: newBurgerId });
+                    } else {
+                        // Delete existing vote
+                        await API.delete('votes', existingVote.id);
+                    }
+                } else if (newBurgerId) {
+                    // Create new vote
+                    await API.submitVote(voterId, newBurgerId);
+                }
+
+                closeEditVoterModal();
+                await openVotersModal();
+                await loadBurgers();
+                showModal('ACTUALIZADO', 'Los cambios se han guardado exitosamente', 'check_circle', true);
+            } catch (err) {
+                showModal('ERROR', err.message, 'error', true);
+            }
+        });
+
         async function checkIfAlreadyVoted() {
             try {
                 const allVotes = await API.getAll('votes');
@@ -511,8 +740,25 @@
 
         // Initial load
         (async () => {
-            await checkAdmin();
-            await loadBurgers();
+            try {
+                const voters = await API.getAll('voters');
+                const voter = voters.find(v => v.id === voterId);
+                
+                if (!voter) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (voter.phone === '3174190562') {
+                    isAdmin = true;
+                    document.getElementById('adminControls').classList.remove('hidden');
+                }
+
+                await loadBurgers();
+            } catch (error) {
+                console.error('Error in initial load:', error);
+                window.location.href = 'login.html';
+            }
         })();
     </script>
 </body>
