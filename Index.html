@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Burger Battle | Vote Now</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&amp;family=Work+Sans:wght@400;500&amp;family=Space+Grotesk:wght@600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="app.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#313030",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface-variant": "#e4beb1",
+                        "secondary-container": "#cc9800",
+                        "on-primary-fixed-variant": "#802a00",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#ff5c00",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "on-primary": "#5a1b00",
+                        "surface-tint": "#ffb59a",
+                        "primary": "#ffb59a",
+                        "inverse-primary": "#a73a00",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed": "#ffdf9f",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#521800",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#370e00",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#949292",
+                        "secondary-fixed-dim": "#f6be35",
+                        "outline": "#ab897d",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-fixed": "#261a00",
+                        "surface-container": "#201f1f",
+                        "primary-fixed-dim": "#ffb59a",
+                        "tertiary": "#c8c6c5",
+                        "background": "#131313",
+                        "primary-fixed": "#ffdbce",
+                        "on-secondary-container": "#483400",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-dim": "#131313",
+                        "secondary": "#f6be35",
+                        "on-tertiary-container": "#2c2b2b",
+                        "outline-variant": "#5b4137",
+                        "on-secondary": "#402d00",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Epilogue"],
+                        "body-lg": ["Work Sans"],
+                        "label-bold": ["Space Grotesk"],
+                        "body-md": ["Work Sans"],
+                        "display-xl": ["Epilogue"],
+                        "headline-lg": ["Epilogue"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .vote-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 10px;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Custom Modal Styles */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            box-shadow: 0 0 50px -12px rgba(255, 92, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-zinc-950 dark:bg-zinc-950 border-b border-white/10 h-16 flex justify-center items-center px-6">
+        <h1
+            class="font-epilogue font-black uppercase tracking-widest text-lg text-orange-600 dark:text-orange-500 italic">
+            BURGER BATTLE</h1>
+    </header>
+    <main class="pt-24 pb-32 max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+        <!-- Page Title Section -->
+        <div class="mb-12 text-center">
+            <span class="font-label-bold text-label-bold text-secondary uppercase mb-4 block tracking-[0.2em]">Competencia en Vivo</span>
+            <h2 class="font-headline-lg text-headline-lg mb-4 text-on-surface">VOTA POR TU FAVORITA</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Selecciona la obra maestra que define el sabor. Un voto por persona. Haz que valga.</p>
+        </div>
+        <!-- Voting Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="votingGrid">
+            <!-- Burgers will be injected here -->
+        </section>
+
+        <!-- Admin Controls -->
+        <div id="adminControls" class="hidden mt-12 flex justify-center">
+            <button onclick="openBurgerModal()" class="bg-secondary text-on-secondary font-label-bold px-8 py-4 rounded-lg uppercase tracking-widest hover:bg-secondary/90 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined">add_circle</span>
+                Agregar Hamburguesa
+            </button>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <section class="mt-section-gap">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-8 border-l-4 border-primary pl-4">RESULTADOS ACTUALES</h3>
+            <div id="leaderboard" class="space-y-4">
+                <!-- Standings will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Styled Modal -->
+    <div id="customModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="modal-content relative bg-surface-container-high border border-white/10 rounded-2xl p-8 max-w-sm w-full text-center">
+            <span class="material-symbols-outlined text-primary text-6xl mb-4" id="modalIcon">local_fire_department</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2" id="modalTitle">¿ESTÁS SEGURO?</h3>
+            <p class="font-body-md text-on-surface-variant mb-8" id="modalMessage">Tu voto es único y no podrá ser cambiado después.</p>
+            <div class="flex gap-4" id="modalButtons">
+                <button onclick="closeModal(false)" class="flex-1 py-3 bg-zinc-800 text-on-surface font-label-bold rounded-lg uppercase tracking-wider hover:bg-zinc-700 transition-all">Cancelar</button>
+                <button onclick="closeModal(true)" class="flex-1 py-3 bg-primary text-on-primary font-label-bold rounded-lg uppercase tracking-wider hover:bg-primary/90 transition-all">Confirmar</button>
+            </div>
+            <button onclick="closeModal(null)" id="modalCloseOk" class="hidden w-full py-3 bg-primary text-on-primary font-label-bold rounded-lg uppercase tracking-wider hover:bg-primary/90 transition-all">Entendido</button>
+        </div>
+    </div>
+    
+    <!-- Burger Admin Modal -->
+    <div id="burgerModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
+        <div class="modal-overlay absolute inset-0" onclick="closeBurgerModal()"></div>
+        <div class="modal-content relative bg-surface-container-high border border-white/10 rounded-2xl p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <h3 id="burgerModalTitle" class="font-headline-md text-headline-md text-on-surface mb-6 uppercase italic">Agregar Hamburguesa</h3>
+            <form id="burgerForm" class="space-y-4">
+                <input type="hidden" id="burgerIdInput" />
+                <div class="space-y-1">
+                    <label class="font-label-bold text-[12px] text-on-surface-variant uppercase ml-1">Nombre</label>
+                    <input type="text" id="burgerName" placeholder="Ej: THE UMAMI KING" required class="w-full bg-surface-container-low border border-outline-variant h-12 px-4 rounded-lg text-on-surface outline-none focus:border-primary" />
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label-bold text-[12px] text-on-surface-variant uppercase ml-1">Descripción</label>
+                    <textarea id="burgerDesc" placeholder="Describe los ingredientes..." required class="w-full bg-surface-container-low border border-outline-variant h-24 px-4 py-3 rounded-lg text-on-surface outline-none focus:border-primary resize-none"></textarea>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label-bold text-[12px] text-on-surface-variant uppercase ml-1">Imagen</label>
+                    <!-- Image Preview -->
+                    <div id="imagePreviewWrap" class="hidden mb-2">
+                        <img id="imagePreview" src="" alt="Preview" class="w-full h-48 object-cover rounded-lg border border-white/10" />
+                    </div>
+                    <!-- Upload button -->
+                    <label class="flex items-center gap-3 w-full cursor-pointer bg-surface-container-low border border-outline-variant h-12 px-4 rounded-lg text-on-surface-variant hover:border-primary transition-all">
+                        <span class="material-symbols-outlined text-primary">upload</span>
+                        <span class="font-body-md" id="uploadLabel">Subir imagen desde dispositivo</span>
+                        <input type="file" id="burgerImgFile" accept="image/*" class="hidden" onchange="handleImageFile(this)" />
+                    </label>
+                    <!-- Or URL -->
+                    <div class="flex items-center gap-2 my-2">
+                        <div class="flex-1 h-px bg-outline-variant"></div>
+                        <span class="text-xs text-on-surface-variant uppercase">o pega un URL</span>
+                        <div class="flex-1 h-px bg-outline-variant"></div>
+                    </div>
+                    <input type="url" id="burgerImg" placeholder="https://..." class="w-full bg-surface-container-low border border-outline-variant h-12 px-4 rounded-lg text-on-surface outline-none focus:border-primary" oninput="previewUrl(this.value)" />
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label-bold text-[12px] text-on-surface-variant uppercase ml-1">Etiqueta</label>
+                    <input type="text" id="burgerTag" placeholder="Ej: SPICY, FLAME GRILLED" required class="w-full bg-surface-container-low border border-outline-variant h-12 px-4 rounded-lg text-on-surface outline-none focus:border-primary" />
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button type="button" onclick="closeBurgerModal()" class="flex-1 py-3 bg-zinc-800 text-on-surface font-label-bold rounded-lg uppercase tracking-wider hover:bg-zinc-700 transition-all">CANCELAR</button>
+                    <button type="submit" id="burgerSaveBtn" class="flex-1 py-3 bg-primary text-on-primary font-label-bold rounded-lg uppercase tracking-wider hover:bg-primary/90 transition-all">GUARDAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let modalResolve;
+
+        function showModal(title, message, icon = 'local_fire_department', isAlert = false) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('modalIcon').innerText = icon;
+            
+            const buttons = document.getElementById('modalButtons');
+            const okBtn = document.getElementById('modalCloseOk');
+            
+            if (isAlert) {
+                buttons.classList.add('hidden');
+                okBtn.classList.remove('hidden');
+            } else {
+                buttons.classList.remove('hidden');
+                okBtn.classList.add('hidden');
+            }
+
+            document.getElementById('customModal').classList.remove('hidden');
+            return new Promise(resolve => {
+                modalResolve = resolve;
+            });
+        }
+
+        function closeModal(result) {
+            document.getElementById('customModal').classList.add('hidden');
+            if (modalResolve) modalResolve(result);
+        }
+
+        let voterId = new URLSearchParams(window.location.search).get('voterId');
+        let isAdmin = false;
+        let allBurgers = [];
+
+        async function checkAdmin() {
+            if (!voterId) return;
+            try {
+                const voters = await API.getAll('voters');
+                const voter = voters.find(v => v.id === voterId);
+                if (voter && voter.phone === '3174190562') {
+                    isAdmin = true;
+                    document.getElementById('adminControls').classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        async function loadBurgers() {
+            try {
+                allBurgers = await API.getAll('menu_items');
+                if (allBurgers.length === 0 && isAdmin) {
+                    // Seed initial data if empty and admin is viewing
+                    allBurgers = [
+                        { id: 'umami-king', name: 'THE UMAMI KING', description: 'Double wagyu, aged cheddar, truffle glaze, and crispy shallots on charcoal brioche.', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBm_elBieeVaX99od8ROuaAowExpa2u_JHd-nZ0Rolk2BSh9NnYnZLD7UqWOYO7AygUBZPXl2RyobqueT9GYz9MlQkgnZFpUK118Qjb7Y7-7rErKQNhIuinTxI_VZzMwkbkBub-24G41hlzba2YCCIJo-bzhW5RGTAYsw6rzZWz_iSPp46hNJtUOzUMELrWHuVjr6IoQkRiOht1GsNthHgutemGdLVDnj8WruITTMQm_qtbDseGeMfJXqEyJXcO1lUJ2n0iFpsdTnc', tag: 'SPICY' },
+                        { id: 'smokehouse-inferno', name: 'SMOKEHOUSE INFERNO', description: 'Smoked brisket blend, jalapeño jam, applewood bacon, and liquid gold cheese sauce.', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB2ufLmojNe4BMrTNWejBU34fpoujWt-MfNx1dgRfeF_93IHjRDECvE4tK6PpWUb7e7C-c6C4FUIcKWIUHAbH8OYXydE-H0qvUJwjlfWg2fJ-F_-yf800tgxf1nBHsuv1Etf46uSH3LOtOB4uyB51H4GeE8908QEgw63GGVApFYrbFeZOst-aKecq5Cn67q8Bmfor1goJ34d7Eu4MkYZ4Z2FCAaOU8aPiTFd9kxPM5tqd-coKDy8A5RVAVYgmlK3gI1onnxe1oJ1jU', tag: 'FLAME GRILLED' },
+                        { id: 'green-monster', name: 'THE GREEN MONSTER', description: 'Herb-infused plant patty, smashed avocado, heirloom tomato, and vegan herb aioli.', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIP2cBYVBwM_3MU5TFh-HA1vc_u0RpDfS1Q0TonxtdLISarWJ81vKWshiThBATnoiRUyQO84nS-_2ujQneBl3DPbiNgNgw1yZtZJIUmtYSAy4eeF7loUX6P7CKe--jQKbHKvD2p2XxVw41Pym_1ikSm0XjtwzHajlrODDSrhDK5_fTt-IQ74-wsZMW0N8HSydS2CtfS5YxnpaixTV2RGPTmhSy6Bpc9vjqIJygWtO7cEK0v0LwnKKdT-XZCpodJSn0Ov9FP-u1TiE', tag: 'PLANT BASED' }
+                    ];
+                    for(const b of allBurgers) await API.update('menu_items', b.id, b);
+                }
+                renderBurgers();
+                updateStandings();
+            } catch (error) {
+                console.error('Error loading burgers:', error);
+            }
+        }
+
+        function renderBurgers() {
+            const grid = document.getElementById('votingGrid');
+            grid.innerHTML = allBurgers.map(burger => `
+                <article data-id="${burger.id}" class="group relative bg-surface-container-low rounded-xl overflow-hidden border border-white/5 hover:border-primary/20 transition-all duration-300">
+                    <div class="relative h-80 overflow-hidden">
+                        <img alt="${burger.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="${burger.image}" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-6">
+                            <span class="font-label-bold text-label-bold bg-zinc-950/80 px-3 py-1 rounded text-secondary border border-secondary/20">${burger.tag || 'BURGER'}</span>
+                        </div>
+                        ${isAdmin ? `
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <button onclick="editBurger('${burger.id}')" class="w-10 h-10 rounded-full bg-zinc-950/60 backdrop-blur-md flex items-center justify-center text-white border border-white/10 hover:bg-primary transition-all">
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                </button>
+                                <button onclick="deleteBurger('${burger.id}')" class="w-10 h-10 rounded-full bg-zinc-950/60 backdrop-blur-md flex items-center justify-center text-error border border-white/10 hover:bg-error/20 transition-all">
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">${burger.name}</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-6">${burger.description}</p>
+                        <button onclick="vote('${burger.id}')"
+                            class="vote-btn w-full py-4 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-[0.98]">
+                            VOTAR AHORA
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            
+            // Re-check if already voted to disable buttons
+            checkIfAlreadyVoted();
+        }
+
+        async function updateStandings() {
+            try {
+                const stats = await API.getStandings();
+                const totalVotes = Object.values(stats).reduce((a, b) => a + b, 0);
+                const sortedBurgers = [...allBurgers].sort((a, b) => (stats[b.id] || 0) - (stats[a.id] || 0));
+
+                const leaderboard = document.getElementById('leaderboard');
+                leaderboard.innerHTML = sortedBurgers.map((burger, index) => {
+                    const votes = stats[burger.id] || 0;
+                    const percentage = totalVotes > 0 ? (votes / totalVotes) * 100 : 0;
+                    return `
+                        <div class="flex items-center justify-between p-6 bg-surface-container-high rounded-lg border border-white/5">
+                            <div class="flex items-center gap-6">
+                                <span class="font-display-xl text-[40px] text-primary/40 leading-none">${(index + 1).toString().padStart(2, '0')}</span>
+                                <div>
+                                    <p class="font-headline-md text-[20px] text-on-surface">${burger.name}</p>
+                                    <p class="font-label-bold text-label-bold text-on-surface-variant">${votes.toLocaleString()} VOTOS</p>
+                                </div>
+                            </div>
+                            <div class="w-24 h-2 bg-zinc-900 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error updating standings:', error);
+            }
+        }
+
+        function handleImageFile(input) {
+            if (!input.files || !input.files[0]) return;
+            const file = input.files[0];
+            document.getElementById('uploadLabel').innerText = file.name;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('imagePreview').src = e.target.result;
+                document.getElementById('imagePreviewWrap').classList.remove('hidden');
+                // Clear URL field when file is picked
+                document.getElementById('burgerImg').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewUrl(url) {
+            if (!url) { document.getElementById('imagePreviewWrap').classList.add('hidden'); return; }
+            document.getElementById('imagePreview').src = url;
+            document.getElementById('imagePreviewWrap').classList.remove('hidden');
+            // Clear file input when URL is typed
+            document.getElementById('burgerImgFile').value = '';
+            document.getElementById('uploadLabel').innerText = 'Subir imagen desde dispositivo';
+        }
+
+        function openBurgerModal(burgerId = null) {
+            const burger = allBurgers.find(b => b.id === burgerId) || { id: '', name: '', description: '', image: '', tag: '' };
+            document.getElementById('burgerModalTitle').innerText = burgerId ? 'EDITAR HAMBURGUESA' : 'NUEVA HAMBURGUESA';
+            document.getElementById('burgerIdInput').value = burger.id;
+            document.getElementById('burgerName').value = burger.name;
+            document.getElementById('burgerDesc').value = burger.description;
+            document.getElementById('burgerTag').value = burger.tag;
+
+            // Reset image section
+            document.getElementById('burgerImg').value = burger.image || '';
+            document.getElementById('burgerImgFile').value = '';
+            document.getElementById('uploadLabel').innerText = 'Subir imagen desde dispositivo';
+            if (burger.image) {
+                document.getElementById('imagePreview').src = burger.image;
+                document.getElementById('imagePreviewWrap').classList.remove('hidden');
+            } else {
+                document.getElementById('imagePreviewWrap').classList.add('hidden');
+            }
+
+            document.getElementById('burgerModal').classList.remove('hidden');
+        }
+
+        function closeBurgerModal() {
+            document.getElementById('burgerModal').classList.add('hidden');
+        }
+
+        document.getElementById('burgerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const saveBtn = document.getElementById('burgerSaveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerText = 'GUARDANDO...';
+
+            try {
+                let imageUrl = document.getElementById('burgerImg').value;
+
+                // If a file was selected, upload it first
+                const fileInput = document.getElementById('burgerImgFile');
+                if (fileInput.files && fileInput.files[0]) {
+                    const formData = new FormData();
+                    formData.append('image', fileInput.files[0]);
+                    const uploadRes = await fetch(`${API_URL}/upload`, { method: 'POST', body: formData });
+                    if (!uploadRes.ok) throw new Error('Error al subir la imagen');
+                    const uploadData = await uploadRes.json();
+                    imageUrl = uploadData.url;
+                }
+
+                if (!imageUrl) throw new Error('Debes proporcionar una imagen');
+
+                const id = document.getElementById('burgerIdInput').value || Utils.generateId();
+                const burger = {
+                    id,
+                    name: document.getElementById('burgerName').value,
+                    description: document.getElementById('burgerDesc').value,
+                    image: imageUrl,
+                    tag: document.getElementById('burgerTag').value
+                };
+
+                await API.update('menu_items', id, burger);
+                closeBurgerModal();
+                loadBurgers();
+                await showModal('¡LISTO!', 'Hamburguesa guardada correctamente.', 'check_circle', true);
+            } catch (err) {
+                await showModal('ERROR', err.message, 'error', true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerText = 'GUARDAR';
+            }
+        });
+
+        async function deleteBurger(id) {
+            if (!confirm('¿Estás seguro de eliminar esta hamburguesa?')) return;
+            try {
+                await API.delete('menu_items', id);
+                loadBurgers();
+                showModal('ELIMINADO', 'La hamburguesa ha sido eliminada', 'delete', true);
+            } catch (err) {
+                showModal('ERROR', err.message, 'error', true);
+            }
+        }
+
+        function editBurger(id) {
+            openBurgerModal(id);
+        }
+
+        async function checkIfAlreadyVoted() {
+            try {
+                const allVotes = await API.getAll('votes');
+                const myVote = allVotes.find(v => v.voterId === voterId);
+                if (myVote) {
+                    disableVoting();
+                }
+            } catch (e) {}
+        }
+
+        async function vote(burgerId) {
+            const confirmed = await showModal('¿CONFIRMAR VOTO?', 'Tu voto es único y no podrá ser cambiado después. ¿Estás seguro?');
+            if (!confirmed) return;
+
+            try {
+                await API.submitVote(voterId, burgerId);
+                await showModal('¡GRACIAS!', 'Tu voto ha sido registrado correctamente.', 'check_circle', true);
+                updateStandings();
+                disableVoting();
+            } catch (error) {
+                await showModal('ERROR', error.message, 'error', true);
+            }
+        }
+
+        function disableVoting() {
+            document.querySelectorAll('.vote-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.innerText = 'YA VOTASTE';
+            });
+        }
+
+        // Initial load
+        (async () => {
+            await checkAdmin();
+            await loadBurgers();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Burger fest | Elige tu ganadora!</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&amp;family=Space+Grotesk:wght@600&amp;family=Work+Sans:wght@400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="app.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb59a",
+                        "primary-fixed": "#ffdbce",
+                        "error": "#ffb4ab",
+                        "background": "#131313",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline": "#ab897d",
+                        "on-secondary": "#402d00",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-primary": "#5a1b00",
+                        "tertiary-container": "#949292",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-fixed-variant": "#802a00",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#5b4137",
+                        "surface-bright": "#3a3939",
+                        "on-primary-fixed": "#370e00",
+                        "on-surface-variant": "#e4beb1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "primary": "#ffb59a",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#2c2b2b",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#cc9800",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#261a00",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary": "#f6be35",
+                        "on-tertiary": "#313030",
+                        "inverse-primary": "#a73a00",
+                        "on-secondary-container": "#483400",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary-container": "#521800",
+                        "surface": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f6be35",
+                        "primary-container": "#ff5c00",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-tint": "#ffb59a",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Epilogue"],
+                        "label-bold": ["Space Grotesk"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Epilogue"],
+                        "headline-lg": ["Epilogue"],
+                        "body-lg": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+
+        .bg-burger-hero {
+            background-image: linear-gradient(to right, rgba(19, 19, 19, 1) 30%, rgba(19, 19, 19, 0.4) 100%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuAeSEplHRvDArSQhnBE3mVv39AwS8MoiTbPY9I9m0DA0_uaWZut2U9HJ04ORRfeQIBP7rcUcpSa-Z0O8pVBQy_zzDaG1Npye_ltbIFMciiJAV-6NP9QMit6sGSKa_ru36a_rxyTsbj5qQoRC8quMNWgAW3QnYnr55yvPiyjs1sbe3zEhfkEV__Qh75eQNPH4y5M6ln-BapYMY0mNnQrwZ60bEirBaqjD-I_UjT6deBsEkAoHU1ce0ryjqQV1v6wVVmuch2r9OgW6dM);
+            background-size: cover;
+            background-position: center
+        }
+
+        @media (max-width: 768px) {
+            .bg-burger-hero {
+                background-image: linear-gradient(to top, rgba(19, 19, 19, 1) 40%, rgba(19, 19, 19, 0.4) 100%), url(https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=1920)
+            }
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Custom Modal Styles */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            box-shadow: 0 0 50px -12px rgba(255, 92, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-container selection:text-white">
+    <main class="min-h-screen w-full flex items-stretch">
+        <!-- Visual Hero Side -->
+        <div class="hidden lg:flex w-7/12 bg-burger-hero relative items-end p-20"
+            data-alt="close-up of a premium flame-grilled burger with melting cheese and fresh lettuce on a dark moody background with warm light accents">
+            <div class="max-w-xl">
+                <span
+                    class="font-label-bold text-label-bold text-secondary uppercase tracking-[0.2em] mb-4 block">Batalla
+                    por la mejor Burger</span>
+                <h2 class="font-display-xl text-display-xl text-on-surface mb-6 italic">Tu eliges.</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Tu opinión debe ser la mas
+                    importante, no la de unos pocos...</p>
+            </div>
+        </div>
+        <!-- Login Form Side -->
+        <div
+            class="w-full lg:w-5/12 bg-surface flex flex-col justify-center px-gutter md:px-20 py-10 relative overflow-hidden">
+            <!-- Mobile Background Hint -->
+            <div class="lg:hidden absolute inset-0 bg-burger-hero opacity-30 -z-10"
+                data-alt="vibrant flame grilled burger background for mobile login screen"></div>
+            <div class="w-full max-w-md mx-auto">
+                <header class="mb-12">
+                    <h1
+                        class="font-display-xl text-headline-lg text-primary-container uppercase tracking-tighter italic mb-2">
+                        BURGER FEST</h1>
+                    <p class="font-headline-md text-headline-md text-on-surface">Elige tu ganadora!</p>
+                </header>
+                <!-- Voter Registration Form -->
+                <form id="loginForm" class="flex flex-col gap-6">
+                    <div class="space-y-2">
+                        <label class="font-label-bold text-label-bold text-on-surface-variant ml-1">Nombre
+                            Completo</label>
+                        <input id="name"
+                            class="w-full bg-surface-container-low border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary/50 h-14 px-6 rounded-lg font-body-md text-on-surface outline-none transition-all placeholder:text-on-tertiary-fixed-variant"
+                            placeholder="Ej: Juan Pérez" type="text" required />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-bold text-label-bold text-on-surface-variant ml-1">Número de
+                            Celular</label>
+                        <input id="phone"
+                            class="w-full bg-surface-container-low border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary/50 h-14 px-6 rounded-lg font-body-md text-on-surface outline-none transition-all placeholder:text-on-tertiary-fixed-variant"
+                            placeholder="Ej: 3001234567" type="tel" required />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-bold text-label-bold text-on-surface-variant ml-1">Correo
+                            Electrónico</label>
+                        <input id="email"
+                            class="w-full bg-surface-container-low border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary/50 h-14 px-6 rounded-lg font-body-md text-on-surface outline-none transition-all placeholder:text-on-tertiary-fixed-variant"
+                            placeholder="chef@burgerbattle.com" type="email" required />
+                    </div>
+                    <button type="submit"
+                        class="group relative w-full h-16 bg-primary-container hover:bg-orange-600 active:scale-[0.97] transition-all duration-200 rounded-lg flex items-center justify-center gap-3 overflow-hidden mt-4">
+                        <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span
+                            class="font-display-xl text-headline-md text-on-primary-container tracking-tight uppercase italic">Entrar
+                            a Votar</span>
+                        <span class="material-symbols-outlined text-on-primary-container"
+                            style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                    </button>
+                </form>
+
+                <!-- Custom Styled Modal -->
+                <div id="customModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6">
+                    <div class="modal-overlay absolute inset-0"></div>
+                    <div class="modal-content relative bg-surface-container-high border border-white/10 rounded-2xl p-8 max-w-sm w-full text-center">
+                        <span class="material-symbols-outlined text-primary text-6xl mb-4" id="modalIcon">local_fire_department</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2" id="modalTitle">¿ESTÁS SEGURO?</h3>
+                        <p class="font-body-md text-on-surface-variant mb-8" id="modalMessage">Mensaje del modal.</p>
+                        <button onclick="closeModal()" id="modalCloseOk" class="w-full py-3 bg-primary text-on-primary font-label-bold rounded-lg uppercase tracking-wider hover:bg-primary/90 transition-all">Entendido</button>
+                    </div>
+                </div>
+
+                <script>
+                    function showModal(title, message, icon = 'local_fire_department') {
+                        document.getElementById('modalTitle').innerText = title;
+                        document.getElementById('modalMessage').innerText = message;
+                        document.getElementById('modalIcon').innerText = icon;
+                        document.getElementById('customModal').classList.remove('hidden');
+                    }
+
+                    function closeModal() {
+                        document.getElementById('customModal').classList.add('hidden');
+                    }
+
+                    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        
+                        const data = {
+                            name: document.getElementById('name').value,
+                            phone: document.getElementById('phone').value,
+                            email: document.getElementById('email').value
+                        };
+
+                        try {
+                            const voter = await API.registerVoter(data);
+                            window.location.href = `Index.html?voterId=${voter.id}`;
+                        } catch (error) {
+                            showModal('ERROR', error.message, 'error');
+                        }
+                    });
+                </script>
+
+            </div>
+            <!-- Subtle Decorative Elements -->
+            <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-primary-container/10 blur-[100px] rounded-full">
+            </div>
+            <div class="absolute top-20 -left-20 w-48 h-48 bg-secondary/5 blur-[80px] rounded-full"></div>
+        </div>
+    </main>
+</body>
+
+</html>
